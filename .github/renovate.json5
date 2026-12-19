@@ -37,6 +37,19 @@
   ],
   packageRules: [
     {
+      matchDepNames: [
+        '@opentelemetry/**',
+        'github.com/open-telemetry{/,}**',
+        'go.opentelemetry.io{/,}**',
+        'io.opentelemetry.**',
+        'OpenTelemetry.**',
+        'opentelemetry-**',
+      ],
+      addLabels: [
+        'OpenTelemetry'
+      ],
+    },
+    {
       matchDepTypes: [
         'indirect',
         'replace',
@@ -55,6 +68,11 @@
       matchUpdateTypes: [
         '!major',
       ],
+      matchPackageNames: [
+        '!github.com/aws/aws-sdk-go-v2{/,}**',
+        '!go.opentelemetry.io{/,}**',
+        '!github.com/open-telemetry{/,}**',
+      ],
       matchDepTypes: [
         'require',
       ],
@@ -65,22 +83,6 @@
         'gomodTidyAll',
         'gomodTidyE',
         'gomodUpdateImportPaths',
-      ],
-      semanticCommitType: 'build',
-      schedule: [
-        'before 8am on Monday',
-      ],
-    },
-    {
-      groupName: 'aws-deps-collector',
-      matchUpdateTypes: [
-        '!major',
-      ],
-      matchPackageNames: [
-        'github.com/aws{/,}**',
-      ],
-      matchCategories: [
-        'golang',
       ],
       semanticCommitType: 'build',
       schedule: [
@@ -106,90 +108,24 @@
       ],
     },
     {
-      groupName: 'opentelemetry-deps-collector',
-      matchUpdateTypes: [
-        '!major',
-      ],
-      matchPackageNames: [
-        'go.opentelemetry.io{/,}**',
-        'github.com/open-telemetry{/,}**',
-      ],
-      matchCategories: [
-        'golang',
-      ],
-      postUpdateOptions: [
-        'gomodTidyAll',
-        'gomodTidyE',
-        'gomodUpdateImportPaths',
-      ],
-      semanticCommitType: 'build',
-      schedule: [
-        'before 8am on Monday',
-      ],
-    },
-    {
       groupName: '{{categories}}-other',
       matchUpdateTypes: [
         '!major',
         '!lockFileMaintenance',
       ],
-      matchCategories: [
-        '!golang',
-      ],
-      semanticCommitType: 'build',
-      schedule: [
-        'before 8am on Monday',
-      ],
-    },
-    {
-      groupName: 'opentelemetry-deps-{{categories}}',
-      matchUpdateTypes: [
-        '!major',
-        '!lockFileMaintenance',
-      ],
-      matchCategories: [
-        '!golang',
-      ],
       matchDepNames: [
-        '@opentelemetry/**',
-        'io.opentelemetry.**',
-        'OpenTelemetry.**',
-        'opentelemetry-**',
+        '!@opentelemetry/**',
+        '!io.opentelemetry.**',
+        '!OpenTelemetry.**',
+        '!opentelemetry-**',
       ],
+      matchCategories: [
+        '!golang',
+      ],
+      semanticCommitType: 'build',
       schedule: [
         'before 8am on Monday',
       ],
-      semanticCommitType: 'build',
-    },
-    {
-      description: 'Group the Node.js manifest with npm updates',
-      matchFileNames: [
-        'nodejs/distros/*/manifest.yaml',
-      ],
-      matchUpdateTypes: [
-        '!major',
-      ],
-      groupName: 'opentelemetry-deps-js',
-    },
-    {
-      description: 'Group the Ruby manifest with Bundler updates',
-      matchFileNames: [
-        'ruby/distros/*/manifest.yaml',
-      ],
-      matchUpdateTypes: [
-        '!major',
-      ],
-      groupName: 'opentelemetry-deps-ruby',
-    },
-    {
-      description: 'Group the Python manifest with pip updates',
-      matchFileNames: [
-        'python/distros/*/manifest.yaml',
-      ],
-      matchUpdateTypes: [
-        '!major',
-      ],
-      groupName: 'opentelemetry-deps-python',
     },
     {
       matchPackageNames: [
@@ -199,17 +135,6 @@
       ],
       ignoreUnstable: false,
       allowedVersions: '!/\\-SNAPSHOT$/',
-    },
-    {
-      description: 'Group the Java manifests with Gradle updates',
-      matchFileNames: [
-        'java/distros/*/manifest.yaml',
-        'java/layer-wrapper/manifest.yaml',
-      ],
-      matchUpdateTypes: [
-        '!major',
-      ],
-      groupName: 'opentelemetry-deps-java',
     },
     {
       groupName: 'actions',
@@ -302,7 +227,7 @@
         'golang',
       ],
       matchPackageNames: [
-        '!github.com/aws{/,}**',
+        '!github.com/aws/aws-sdk-go-v2{/,}**',
         '!github.com/golangci{/,}**',
         '!github.com/open-telemetry{/,}**',
         '!go.opentelemetry.io{/,}**',
